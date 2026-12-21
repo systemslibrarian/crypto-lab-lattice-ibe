@@ -1,0 +1,45 @@
+{
+  "checkedUtc": "2026-12-21T14:59:28.114758+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1145/1374376.1374407",
+      "crossrefDoi": "10.1145/1374376.1374407",
+      "title": "Trapdoors for hard lattices and new cryptographic constructions",
+      "crossrefTitle": [
+        "Trapdoors for hard lattices and new cryptographic constructions"
+      ],
+      "authors": [
+        "Craig Gentry",
+        "Chris Peikert",
+        "Vinod Vaikuntanathan"
+      ],
+      "editors": [],
+      "year": 2008,
+      "publisher": "ACM",
+      "venue": "STOC 2008, pp. 197–206",
+      "crossrefPages": "197-206",
+      "officialSource": "https://www.cs.toronto.edu/~vinodv/lattices.html",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/1374376.1374407",
+      "catalogId": "CL10320",
+      "catalogRowAtCheck": 33733,
+      "citation": "Craig Gentry, Chris Peikert, Vinod Vaikuntanathan. Trapdoors for hard lattices and new cryptographic constructions. STOC 2008, pp. 197–206, 2008."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    }
+  ]
+}

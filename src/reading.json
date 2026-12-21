@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1145/1374376.1374407",
+    "citation": "Craig Gentry, Chris Peikert, Vinod Vaikuntanathan. Trapdoors for hard lattices and new cryptographic constructions. STOC 2008, pp. 197–206, 2008.",
+    "catalogId": "CL10320",
+    "checkedUtc": "2026-12-21",
+    "label": "GPV construction",
+    "note": "The original paper defining the GPV trapdoor-based identity-encryption construction."
+  },
+  {
+    "label": "SHA-2 component",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The defining SHA-256 and SHA-512 function specification for the hash component."
+  }
+]
