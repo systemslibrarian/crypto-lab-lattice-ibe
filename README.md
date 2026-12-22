@@ -121,6 +121,8 @@ The project is educational software released under the MIT License, not cryptogr
 
 - **GPV construction.** Craig Gentry, Chris Peikert, Vinod Vaikuntanathan. Trapdoors for hard lattices and new cryptographic constructions. STOC 2008, pp. 197–206, 2008. [doi:10.1145/1374376.1374407](https://doi.org/10.1145/1374376.1374407). The original paper defining the GPV trapdoor-based identity-encryption construction.
 - **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
+- **Standard-model lattice (H)IBE extension.** Shweta Agrawal, Dan Boneh, Xavier Boyen. Efficient Lattice (H)IBE in the Standard Model. EUROCRYPT 2010, LNCS 6110, pp. 553–572, 2010. [doi:10.1007/978-3-642-13190-5_28](https://doi.org/10.1007/978-3-642-13190-5_28). The standard-model lattice (H)IBE construction is the extension reading already named by the lab. Its hierarchy and trapdoor-delegation route differ from the implemented GPV random-oracle teaching profile.
+- **Original identity-based cryptography proposal.** Adi Shamir. Identity-Based Cryptosystems and Signature Schemes. CRYPTO ’84, LNCS 196, pp. 47–53, 1985. [doi:10.1007/3-540-39568-7_5](https://doi.org/10.1007/3-540-39568-7_5). Shamir’s original identity-based cryptography proposal gives the trusted key-generation-center context. It predates the GPV lattice construction and does not specify this lab’s key-extraction algorithms.
 
 <!-- END GENERATED FURTHER READING -->
 

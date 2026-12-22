@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:59:28.114758+00:00",
+  "checkedUtc": "2026-12-22T03:46:05.182201+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -40,6 +40,85 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.1007/978-3-642-13190-5_28",
+      "title": "Efficient Lattice (H)IBE in the Standard Model",
+      "authors": [
+        "Shweta Agrawal",
+        "Dan Boneh",
+        "Xavier Boyen"
+      ],
+      "editors": [],
+      "year": 2010,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Shweta Agrawal, Dan Boneh, Xavier Boyen. Efficient Lattice (H)IBE in the Standard Model. EUROCRYPT 2010, LNCS 6110, pp. 553–572, 2010.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-642-13190-5_28",
+      "catalogId": "CL15494",
+      "checkedUtc": "2026-12-22T03:46:05.181640+00:00",
+      "crossrefDoi": "10.1007/978-3-642-13190-5_28",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-13190-5_28",
+      "catalogRowAtCheck": 39971,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1007/3-540-39568-7_5",
+      "title": "Identity-Based Cryptosystems and Signature Schemes",
+      "authors": [
+        "Adi Shamir"
+      ],
+      "editors": [],
+      "year": 1985,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Adi Shamir. Identity-Based Cryptosystems and Signature Schemes. CRYPTO ’84, LNCS 196, pp. 47–53, 1985.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-39568-7_5",
+      "catalogId": "CL23130",
+      "checkedUtc": "2026-12-22T03:46:05.182158+00:00",
+      "crossrefDoi": "10.1007/3-540-39568-7_5",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-39568-7_5",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-39568-7_5",
+      "editionNote": "CRYPTO 1984 proceedings published in 1985, verified in publisher citation and copyright. Crossref has no issued year; catalog year 2007 and later online archive dates are not used as the original publication year.",
+      "catalogRowAtCheck": 48594,
+      "catalogIdentityStatus": "Exact title and DOI match the catalog. Catalog year 2007 is discrepant; reading uses the original 1985 proceedings edition verified from the publisher, not an archive date."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:46:05.182195+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1145/1374376.1374407",
+        "catalogId": "CL10320",
+        "catalogRowAtCheck": 33733,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The original paper defining the GPV trapdoor-based identity-encryption construction."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.180-4",
+        "catalogId": "CL18621",
+        "catalogRowAtCheck": 43654,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The defining SHA-256 and SHA-512 function specification for the hash component."
+      },
+      {
+        "doi": "10.1007/978-3-642-13190-5_28",
+        "catalogId": "CL15494",
+        "catalogRowAtCheck": 39971,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The standard-model lattice (H)IBE construction is the extension reading already named by the lab. Its hierarchy and trapdoor-delegation route differ from the implemented GPV random-oracle teaching profile."
+      },
+      {
+        "doi": "10.1007/3-540-39568-7_5",
+        "catalogId": "CL23130",
+        "catalogRowAtCheck": 48594,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI match the catalog. Catalog year 2007 is discrepant; reading uses the original 1985 proceedings edition verified from the publisher, not an archive date.",
+        "selectionReason": "Shamir’s original identity-based cryptography proposal gives the trusted key-generation-center context. It predates the GPV lattice construction and does not specify this lab’s key-extraction algorithms."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog work DOI readings for encryption implementations and stated comparison/extension paths. Original constructions, security proofs and normative standards selected for explicit roles. No cryptanalytic or hardness research; existing policy and scientific acceptance records remain unchanged."
 }
