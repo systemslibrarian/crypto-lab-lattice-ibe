@@ -1,0 +1,316 @@
+{
+ "source": "Equations of the GPV dual cryptosystem as the lab states them (identity -> u by SHA-256 with domain 'CRYPTO-LAB-LATTICE-IBE-GPV-ID-v1', a zero byte, a 32-bit big-endian counter and the identity bytes, 16-bit big-endian words, words >= 16*4093 rejected; p = A^T s + x and c = u.s + x' + b*floor(q/2) mod q). There are no published test vectors for this toy profile.",
+ "computed_with": "make_fixture.py: Python hashlib and plain integer arithmetic, no lab or kit code. Every first SHA-256 block was checked against the OpenSSL command line ('openssl dgst -sha256'). box_keys is the complete list of keys with every number from -64 to 64 that fit u, from an exhaustive meet-in-the-middle count. The secrets and errors come from random.Random(20261222). A second, separate Perl script with OpenSSL for SHA-256 recomputed every value here, found the box keys again by trying all 129^4 keys, and gave the answer 'long key that does not fit'.",
+ "q": 4093,
+ "A": [
+  [17, 43, 5, 71],
+  [29, 11, 64, 3]
+ ],
+ "half_q": 2046,
+ "search_bound": 64,
+ "max_abs_sum": 1021,
+ "identities": [
+  {
+   "identity": "alice@example.edu",
+   "first_block_sha256": "8ccd8f145d1fb0c5a6ddf3eff62fa88e182431d99ad652e3e351d41835a706d5",
+   "u": [3301, 3884],
+   "rejected_words": 0,
+   "blocks": 1
+  },
+  {
+   "identity": "bob@example.edu",
+   "first_block_sha256": "f4e2665b3d45b1f788466beef4bbc9cc75fb181acf0c90825b5bc52b34160bc4",
+   "u": [1295, 1645],
+   "rejected_words": 0,
+   "blocks": 1
+  },
+  {
+   "identity": "student-00000250@example.edu",
+   "first_block_sha256": "ffe8912149e9cb0ce73a068bf1b40acca90991f802f2ccb64375adf3c9443888",
+   "u": [316, 2549],
+   "rejected_words": 1,
+   "blocks": 1
+  },
+  {
+   "identity": "student-5eed2027@example.edu",
+   "first_block_sha256": "d10590e159c7633cbe6682e1b1bc551a88942a867f5f638d9a766e88c9332eaf",
+   "u": [300, 252],
+   "rejected_words": 0,
+   "blocks": 1
+  }
+ ],
+ "game": {
+  "identity": "student-5eed2027@example.edu",
+  "u": [300, 252],
+  "bits": [1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+  "secrets": [
+   [3285, 405],
+   [3409, 3568],
+   [2317, 3147],
+   [3000, 329],
+   [3884, 2769],
+   [59, 199],
+   [2953, 367],
+   [1890, 1626],
+   [383, 777],
+   [3152, 846],
+   [2066, 743],
+   [366, 1017],
+   [999, 3223],
+   [3343, 1290],
+   [3200, 315],
+   [291, 4024]
+  ],
+  "vector_errors": [
+   [0, 0, -1, 0],
+   [0, 0, -1, -1],
+   [-1, -1, -1, -1],
+   [1, 1, 0, 1],
+   [1, -1, -1, -1],
+   [0, 0, 1, 1],
+   [-1, -1, 1, -1],
+   [0, -1, 1, 1],
+   [-1, 1, -1, 0],
+   [-1, 0, 0, 0],
+   [0, 0, 0, 1],
+   [0, 0, 1, 1],
+   [0, 0, -1, 1],
+   [1, 0, 0, 0],
+   [-1, 0, -1, 1],
+   [0, 0, 1, 0]
+  ],
+  "scalar_errors": [1, -1, -1, 0, 0, -1, 1, 1, 1, 0, 0, 0, 1, 0, -1, 0],
+  "ciphertexts": [
+   {
+    "p": [2102, 2455, 1414, 1149],
+    "c": 869
+   },
+   {
+    "p": [1798, 1650, 3909, 3069],
+    "c": 2218
+   },
+   {
+    "p": [3768, 3271, 156, 2041],
+    "c": 2384
+   },
+   {
+    "p": [3240, 1644, 3312, 1152],
+    "c": 588
+   },
+   {
+    "p": [3075, 1006, 171, 1653],
+    "c": 2719
+   },
+   {
+    "p": [2681, 633, 753, 694],
+    "c": 2359
+   },
+   {
+    "p": [3541, 39, 1417, 2020],
+    "c": 2204
+   },
+   {
+    "p": [1517, 923, 3004, 4000],
+    "c": 2619
+   },
+   {
+    "p": [392, 459, 2526, 873],
+    "c": 3730
+   },
+   {
+    "p": [350, 1587, 323, 1215],
+    "c": 2519
+   },
+   {
+    "p": [3460, 2872, 580, 1568],
+    "c": 715
+   },
+   {
+    "p": [2971, 2367, 1431, 387],
+    "c": 3853
+   },
+   {
+    "p": [4032, 643, 2523, 2832],
+    "c": 2694
+   },
+   {
+    "p": [103, 2405, 1043, 3829],
+    "c": 1848
+   },
+   {
+    "p": [2139, 1903, 3415, 3031],
+    "c": 3850
+   },
+   {
+    "p": [2946, 3568, 1133, 4082],
+    "c": 2377
+   }
+  ],
+  "box_keys": [
+   [-64, -37, -24, -14],
+   [-53, -35, 35, -22],
+   [-47, -6, -36, -36],
+   [-36, -4, 23, -44],
+   [-30, 25, -48, -58],
+   [-20, 26, -58, 55],
+   [-9, 28, 1, 47],
+   [2, 30, 60, 39],
+   [5, -53, -55, 39],
+   [8, 59, -11, 25],
+   [16, -51, 4, 31],
+   [19, 61, 48, 17],
+   [27, -49, 63, 23],
+   [33, -20, -8, 9],
+   [44, -18, 51, 1],
+   [50, 11, -20, -13],
+   [61, 13, 39, -21]
+  ],
+  "linear_algebra_key": [38, 1039, 0, 0],
+  "linear_algebra_key_bits": [1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1],
+  "zero_key_bits": [0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1]
+ },
+ "linear_algebra_examples": [
+  {
+   "identity": "student-5eed2027@example.edu",
+   "u": [300, 252],
+   "key": [38, 1039, 0, 0],
+   "abs_sum": 1077,
+   "is_short": false
+  },
+  {
+   "identity": "student-00000013@example.edu",
+   "u": [3294, 382],
+   "key": [352, 223, 0, 0],
+   "abs_sum": 575,
+   "is_short": true
+  }
+ ],
+ "answers": [
+  {
+   "name": "short key and the right bits",
+   "key": [-64, -37, -24, -14],
+   "bits": [1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+   "fits_identity": true,
+   "is_short": true,
+   "bits_correct": true,
+   "won": true,
+   "title": "All 16 bits decrypted",
+   "wrong_bits": 0,
+   "bits_this_key_decodes": 16,
+   "a_times_key": [300, 252],
+   "abs_sum": 139
+  },
+  {
+   "name": "another short key and the right bits",
+   "key": [61, 13, 39, -21],
+   "bits": [1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+   "fits_identity": true,
+   "is_short": true,
+   "bits_correct": true,
+   "won": true,
+   "title": "All 16 bits decrypted",
+   "wrong_bits": 0,
+   "bits_this_key_decodes": 16,
+   "a_times_key": [300, 252],
+   "abs_sum": 134
+  },
+  {
+   "name": "short key outside the search box",
+   "key": [-439, -187, -213, 7],
+   "bits": [1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+   "fits_identity": true,
+   "is_short": true,
+   "bits_correct": true,
+   "won": true,
+   "title": "All 16 bits decrypted",
+   "wrong_bits": 0,
+   "bits_this_key_decodes": 16,
+   "a_times_key": [300, 252],
+   "abs_sum": 846
+  },
+  {
+   "name": "short key that is not a preimage",
+   "key": [-64, -37, -24, -13],
+   "bits": [1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+   "fits_identity": false,
+   "is_short": true,
+   "bits_correct": true,
+   "won": false,
+   "title": "The key does not fit this identity",
+   "wrong_bits": 0,
+   "bits_this_key_decodes": 8,
+   "a_times_key": [371, 255],
+   "abs_sum": 138
+  },
+  {
+   "name": "linear-algebra key and the right bits",
+   "key": [38, 1039, 0, 0],
+   "bits": [1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+   "fits_identity": true,
+   "is_short": false,
+   "bits_correct": true,
+   "won": false,
+   "title": "The key fits, but it is too long",
+   "wrong_bits": 0,
+   "bits_this_key_decodes": 12,
+   "a_times_key": [300, 252],
+   "abs_sum": 1077
+  },
+  {
+   "name": "linear-algebra key and its own bits",
+   "key": [38, 1039, 0, 0],
+   "bits": [1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1],
+   "fits_identity": true,
+   "is_short": false,
+   "bits_correct": false,
+   "won": false,
+   "title": "The key fits, but it is too long",
+   "wrong_bits": 4,
+   "bits_this_key_decodes": 12,
+   "a_times_key": [300, 252],
+   "abs_sum": 1077
+  },
+  {
+   "name": "short key with bit 5 flipped",
+   "key": [-64, -37, -24, -14],
+   "bits": [1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+   "fits_identity": true,
+   "is_short": true,
+   "bits_correct": false,
+   "won": false,
+   "title": "The key works, but some bits are wrong",
+   "wrong_bits": 1,
+   "bits_this_key_decodes": 16,
+   "a_times_key": [300, 252],
+   "abs_sum": 139
+  },
+  {
+   "name": "zero key and its own bits",
+   "key": [0, 0, 0, 0],
+   "bits": [0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1],
+   "fits_identity": false,
+   "is_short": true,
+   "bits_correct": false,
+   "won": false,
+   "title": "The key does not fit this identity",
+   "wrong_bits": 8,
+   "bits_this_key_decodes": 8,
+   "a_times_key": [0, 0],
+   "abs_sum": 0
+  },
+  {
+   "name": "long key that does not fit",
+   "key": [4093, -4093, 1, 0],
+   "bits": [1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+   "fits_identity": false,
+   "is_short": false,
+   "bits_correct": true,
+   "won": false,
+   "title": "The key does not fit this identity",
+   "wrong_bits": 0,
+   "bits_this_key_decodes": 9,
+   "a_times_key": [5, 64],
+   "abs_sum": 8187
+  }
+ ]
+}

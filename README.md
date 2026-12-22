@@ -6,6 +6,8 @@ Lattice IBE is a bounded, executable lesson for the random-oracle identity-based
 
 Identity-based encryption lets a sender address ciphertext to an identity such as an email address without first retrieving that recipient's certificate. It also creates central key escrow: the authority holding the master trapdoor can derive every recipient key. This lab makes both the mechanism and that trust boundary visible.
 
+A Python Challenge at the end of the page lets students write the public attack themselves: find a short key for a fresh identity from public values alone, then read 16 bits encrypted to it, and measure how often their program wins.
+
 Every displayed value comes from the current browser run. The fixed `n = 2`, `m = 4` profile is intentionally insecure: it fails the source theorem's dimension and distribution requirements, and the page demonstrates a successful public preimage search. This is a mechanism lesson, not production cryptography, an approved post-quantum profile, or a security proof.
 
 ## Exhibits
@@ -16,6 +18,7 @@ Every displayed value comes from the current browser run. The fixed `n = 2`, `m 
 4. **Failure controls** — try a changed identity, a mutated key, a valid key for the wrong identity, and an oversized error without collapsing their different outcomes into one generic failure.
 5. **Public toy break** — give a meet-in-the-middle search only `(A, q, u)` and a coordinate bound, recover a working private preimage, and decrypt independently with it.
 6. **Parameter and interface boundary** — compare the current profile with the paper's prerequisites and place its extraction interface beside the existing BasicIdent and FAME lessons.
+7. **Challenge** — write the public key search and the bit decoder in Python, run it in the page against fresh games, and measure the success rate.
 
 The public matrix is `A in Z_q^(n x m)` with prime `q = 4093`, `n = 2`, and `m = 4`. A fixed short row basis `T` is checked at runtime and in tests: an invertible two-column minor proves `rank_q(A) = n`, `A T^T = 0 mod q`, and `|det T| = q^n`. Together those facts prove that `T` spans the complete kernel `Lambda_q^perp(A)` rather than merely a sublattice.
 
@@ -28,6 +31,17 @@ Extraction follows GPV `SampleISIS`:
 The public relation checks the modular equation. Adding `q` to a coordinate preserves that equation while changing the vector’s length. The sampler uses floating-point weights and truncates each integer draw to eight widths around its center. The fixed width ratio gives no asymptotic distribution guarantee. [Worked classroom example](https://crypto-lab.systemslibrarian.dev/learn/student-corrections/#lattice-ibe)
 
 The extractor caches the first sampled key for each exact identity, matching the stateful extractor described in GPV section 7.2. A newly initialized authority can return another valid preimage for the same syndrome.
+
+## Challenge: find a working key and read 16 bits
+
+The Challenge panel after the exhibits runs student-written Python in the page (Pyodide in a separate worker). Every game makes a new identity `student-XXXXXXXX@example.edu` from 32 random bits, maps it to `u` with the lab's own `identityToSyndrome`, and encrypts 16 random bits to it with the lab's own `encryptBit`, using fresh randomness from `crypto.getRandomValues`.
+
+- **What the program receives:** `oracle.info()` returns the identity, `u`, `A`, `q = 4093`, `max_abs_sum = 1021` and the 16 ciphertexts `{p, c}`. It is free and may be called up to 8 times. The bits, the encryption secrets and errors, and the master trapdoor are never sent.
+- **What it must return:** `def recover(oracle) -> tuple[list[int], list[int]]` returns `key, bits`: 4 whole numbers from -4093 to 4093, and 16 numbers that are each 0 or 1, in the order of the ciphertexts.
+- **How a game is won:** the key fits (`A e = u mod q`, checked with the lab's `keyValidForSyndrome`), the key is short (`|e1| + |e2| + |e3| + |e4| <= 1021`), and all 16 bits equal the encrypted bits. Each condition is checked and explained on its own. With a short key that fits, the decryption noise is at most 1022, and the lab's `decryptBit` reads every bit correctly for noise from -1022 to 1022. So any short key that fits decrypts, not only the authority's own key, and the game accepts it. The key is part of the answer because at this size the bits alone could also be read without any key, by solving `p = A^T s + x` for the sender's `s`.
+- **Predicted results:** the worked solution (the meet-in-the-middle search of the Public toy search card, then the decoder) wins every game: an exhaustive count over all 4093² targets shows that every `u` has 12 to 22 keys with all four numbers from -64 to 64. The starter returns the zero key and wins no game. The browser control is the solution with its search removed; its zero key fits only `u = (0, 0)`, probability 1/4093² per game. Linear algebra alone (`e3 = e4 = 0`) always fits, but its key is short in exactly 2,086,925 of the 4093² targets, 12.46% of games. A few more tries are enough: solving again for each pair `(e3, e4)` with numbers from -3 to 3 (49 pairs) gives a short key for every one of the 4093² targets, also counted exhaustively, so this shorter public search wins every game too, and the worked explanation says so. Trying the 129⁴ keys of the box one at a time and stopping at the first match usually needs more than the 4-second limit, and a timeout stops the run. A random guess for all 16 bits is right with probability 1/65,536, and a win also needs a key that fits.
+- **No fixed version:** this lab has no secure profile. The panel explains that such searches cannot finish at the sizes the paper asks for, and the parameter table lists the conditions the toy does not meet.
+- **Python kit:** the build serves `lattice-ibe-python-kit.zip` with the starter, the worked solution, an independent standard-library version of the game (`python/oracle.py`), `run_game.py` and the kit's tests. `python/fixtures/public-search.json` holds expected values made with Python's `hashlib` and plain integer arithmetic (first SHA-256 blocks checked with the OpenSSL command line); the TypeScript tests and the kit tests both reproduce them.
 
 ## When to Use It
 
@@ -85,9 +99,11 @@ npm run build
 npm run test:claims
 npm run test:a11y
 npm run test:mutations
+npm run test:python
+npm run test:challenge-mutations
 ```
 
-The verified baseline contains 37 unit tests, 11 learner-claim browser checks, five accessibility/reflow/keyboard checks, and 14 named source mutations. The coverage gate requires at least 95% statements, 90% branches, 95% functions, and 95% lines. Browser claim tests recompute the rendered hash, matrix relation, ciphertext equations, and control outcomes independently. The mutation gate first requires an unmodified baseline, then proves that each named corruption is caught and restores the source bytes exactly.
+The verified baseline contains 50 unit tests (13 of them for the Challenge), 27 learner-claim browser checks (15 of them in `e2e/challenge.spec.ts`, which the `claims` project runs), five accessibility/reflow/keyboard checks, 12 Python kit tests, 14 named source mutations, and 45 deliberate mistakes in the Challenge's judging code (`scripts/challenge-mutations.mjs`), each caught by its named test. The coverage gate requires at least 95% statements, 90% branches, 95% functions, and 95% lines. Browser claim tests recompute the rendered hash, matrix relation, ciphertext equations, and control outcomes independently. The mutation gate first requires an unmodified baseline, then proves that each named corruption is caught and restores the source bytes exactly.
 
 ## Performance
 

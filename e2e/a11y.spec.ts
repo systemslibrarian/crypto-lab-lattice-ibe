@@ -21,7 +21,7 @@ for (const viewport of [
   test(`has no WCAG A/AA violations or page overflow at ${viewport.label}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await ready(page);
-    await page.locator('details').click();
+    await page.locator('main details').click();
     const scan = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze();
@@ -64,9 +64,9 @@ test('supports keyboard navigation, activation, and visible focus', async ({ pag
   const trapdoorSummary = page.getByText('Omniscient teaching view: master trapdoor T');
   await trapdoorSummary.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('details')).toHaveAttribute('open', '');
+  await expect(page.locator('main details')).toHaveAttribute('open', '');
   await expect(trapdoorSummary).toBeFocused();
-  const scrollRegions = page.locator('.table-wrap, pre[tabindex="0"]');
+  const scrollRegions = page.locator('main .table-wrap, main pre[tabindex="0"]');
   await expect(scrollRegions).toHaveCount(5);
   for (let index = 0; index < await scrollRegions.count(); index += 1) {
     const region = scrollRegions.nth(index);

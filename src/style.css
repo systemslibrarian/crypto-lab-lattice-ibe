@@ -120,3 +120,49 @@ th { color: #dff8ee; background: #102733; }
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout { max-width: 54rem; margin: 0 0 1rem; padding: 0.75rem 1.15rem; border: 1px solid var(--accent); border-radius: 0.7rem; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: #8bf0c8;
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: #081820;
+  --student-bg-raised: #07161e;
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: #1b3a49;
+  --student-border: var(--border);
+  --student-border-strong: #78919d;
+  --student-text: var(--text);
+  --student-text-dim: var(--muted);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--pass);
+  --student-ok-bg: #0f2a20;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn);
+  --student-warning-bg: #2b2515;
+  --student-alarm: var(--fail);
+  --student-alarm-bg: #2e1517;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --student-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto 1.5rem;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid #3e5c69;
+  border-radius: 1rem;
+  scroll-margin-top: 5rem;
+}
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+@media (max-width: 760px) {
+  #challenge { width: min(100% - 1rem, 1120px); border-radius: 0.75rem; }
+}
+@media (max-width: 340px) {
+  #challenge { padding: 0.85rem; }
+}

@@ -20,7 +20,10 @@
     "build": "npm run reading:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "npm run test:python && npm run test:unit --",
+    "test:unit": "vitest run",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
     "test:coverage": "vitest run --coverage",
     "test:claims": "playwright test --project=claims",
     "test:a11y": "playwright test --project=a11y",
@@ -30,12 +33,12 @@
     "reading:write": "node scripts/reading-sync.mjs write",
     "reading:check": "node scripts/reading-sync.mjs check"
   },
-  "dependencies": {},
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "typescript": "7.1.2",
     "vite": "8.4.4",
     "vitest": "5.1.2"

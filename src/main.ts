@@ -2,6 +2,7 @@ import './style.css';
 import { INTERFACE_COMPARISONS } from './comparison.ts';
 import { M, N, PUBLIC_MATRIX, Q, TRAPDOOR_BASIS } from './params.ts';
 import { DEFAULT_INPUT, runScenario, type ScenarioInput, type ScenarioResult } from './scenario.ts';
+import { mountLatticeIbeChallenge } from './student-challenge.ts';
 
 function requireElement<T extends Element>(selector: string): T {
   const element = document.querySelector<T>(selector);
@@ -238,4 +239,28 @@ identityInput.value = DEFAULT_INPUT.identity;
 otherIdentityInput.value = DEFAULT_INPUT.otherIdentity;
 bitInput.value = String(DEFAULT_INPUT.bit);
 seedInput.value = DEFAULT_INPUT.seed;
-void execute(DEFAULT_INPUT);
+
+/**
+ * The exhibits above the Challenge appear only after the first run, which is asynchronous.
+ * The panel is mounted after that run, so that #challenge and #share= links land on it.
+ */
+function mountChallenge(): void {
+  const challenge = document.getElementById('challenge');
+  if (!challenge || challenge.dataset.mounted === 'true') return;
+  challenge.dataset.mounted = 'true';
+  mountLatticeIbeChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openChallengeLinks = (): void => {
+    if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+      history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    } else if (location.hash !== '#challenge') {
+      return;
+    }
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openChallengeLinks();
+  window.addEventListener('hashchange', openChallengeLinks);
+}
+
+void execute(DEFAULT_INPUT).finally(mountChallenge);

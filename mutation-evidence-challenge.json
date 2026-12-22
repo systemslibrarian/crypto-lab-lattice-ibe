@@ -1,0 +1,280 @@
+{
+  "recordedAt": "2026-12-22T12:46:54.131Z",
+  "testFile": "src/challenge/public-search.test.ts",
+  "sourceSha256": "eeba499afe1cc0c14c79630035cafbd785f4192de11eac82fb4906631c33d391",
+  "baselineArtifactSha256": "b15f6ee996d788c1617b36d1b7cec59a5368f9a282cacdc4f741a0473da7b0a9",
+  "restoredArtifactSha256": "b15f6ee996d788c1617b36d1b7cec59a5368f9a282cacdc4f741a0473da7b0a9",
+  "mutations": [
+    {
+      "name": "any key fits the identity",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "1491ab2ab54ee20688cff7fa79ee7d97766efde894a1735ee9bd081bfc8a221d",
+      "failedTest": "needs a fitting key, a short key and the right bits, each on its own"
+    },
+    {
+      "name": "any key counts as short",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "50168ff72cf9da422698b9a2300fd05b58b48fff4bc918f76ce767f5db78dfb2",
+      "failedTest": "needs a fitting key, a short key and the right bits, each on its own"
+    },
+    {
+      "name": "any bits count as right",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "49bdfc31773a425d8514b3dcfd98a97b8abec4760b639da87b2ea0a4d474da6d",
+      "failedTest": "needs a fitting key, a short key and the right bits, each on its own"
+    },
+    {
+      "name": "the last bit is never compared",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "db0c1771fedc192352e021c25f8f926604eba6f7522031f37ee924bd140410a4",
+      "failedTest": "needs a fitting key, a short key and the right bits, each on its own"
+    },
+    {
+      "name": "the fitting key is dropped from the win",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "95b33bb34f0a0741437069de0f8c4282c4a565025e0d275acc59d99324546c15",
+      "failedTest": "needs a fitting key, a short key and the right bits, each on its own"
+    },
+    {
+      "name": "the short key is dropped from the win",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "cb5823f41942dcafaa40d909f5233c6a209c454e07d05a3cbd2b8ca1c8f5185b",
+      "failedTest": "needs a fitting key, a short key and the right bits, each on its own"
+    },
+    {
+      "name": "the right bits are dropped from the win",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "f8bf14932b98f378719f7bf1845ce56ba886d43cd6a95f312afbe154c60f3f06",
+      "failedTest": "needs a fitting key, a short key and the right bits, each on its own"
+    },
+    {
+      "name": "a key one step too long counts as short",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "d42c9e833171d737c286ea6dcec060f881b2432cdf681fcb8725f0ea0bbd417b",
+      "failedTest": "puts the short limit exactly where the lab’s decoder can first fail"
+    },
+    {
+      "name": "the limit itself is not short",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "91e9a4c47f71c502328b156850ae7706fefc439a95c632ebeecd3506c1e5cff1",
+      "failedTest": "puts the short limit exactly where the lab’s decoder can first fail"
+    },
+    {
+      "name": "negative numbers make a key shorter",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "3e04c8af6e56290fae9ec6ffca69219aaed491678f6390bf9efe69304f7f83d6",
+      "failedTest": "puts the short limit exactly where the lab’s decoder can first fail"
+    },
+    {
+      "name": "every game has the same identity",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "c48b049649315e3f35298de7e27d45435945e0895f761ead3c6d67aa3cf414d3",
+      "failedTest": "draws a new identity, new bits and new ciphertexts for every game"
+    },
+    {
+      "name": "every bit is 0",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "7e560993bbadb68d73c947f3c6673ffae87ff7b0ebea9976132adcffe3ad5dc9",
+      "failedTest": "draws a new identity, new bits and new ciphertexts for every game"
+    },
+    {
+      "name": "the random words are a constant",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "7ae1d49fe1bf07d448222a82d2243719bb45de2d3d1649e839eebba4ebcb3f01",
+      "failedTest": "draws a new identity, new bits and new ciphertexts for every game"
+    },
+    {
+      "name": "every ciphertext reuses the same encryption randomness",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "0ccd5dee658f3ed48c6a0a2453566264f44a15699c18de67eedb9b9ae12eda83",
+      "failedTest": "draws a new identity, new bits and new ciphertexts for every game"
+    },
+    {
+      "name": "every game repeats the first one",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "a2912a6e80aee8975d6f88d0a6859fc481181645176b861f3b4ead576d273412",
+      "failedTest": "draws a new identity, new bits and new ciphertexts for every game"
+    },
+    {
+      "name": "all 16 bits of a game are the same",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "4ae3d0827b63346e1b00e138cfda0ec0dcc8970514a023be465b62f9984f9670",
+      "failedTest": "draws a new identity, new bits and new ciphertexts for every game"
+    },
+    {
+      "name": "u belongs to another identity",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "8805331b88f23c0e23270b15796f9634f894bf1a2b711742e3968656ef88f006",
+      "failedTest": "draws a new identity, new bits and new ciphertexts for every game"
+    },
+    {
+      "name": "every ciphertext hides a 0",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "e80ed1b86865b1582c41cd12f0d28f9731d9c3c61f02030aa81794e67f4b9392",
+      "failedTest": "draws a new identity, new bits and new ciphertexts for every game"
+    },
+    {
+      "name": "info() discloses the encrypted bits",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "131f46d01f05ad0b8882f28508e0c6b45996ee9798d162baaf25158bec7dc959",
+      "failedTest": "pins the limits and discloses only the public values"
+    },
+    {
+      "name": "info() names another identity",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "bfc9f4cfd6597babc87f76572ac268a2a3a344c51e62772a6182795a8cb118e3",
+      "failedTest": "pins the limits and discloses only the public values"
+    },
+    {
+      "name": "info() gives u in the wrong order",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "a46ffd6b352f4b322ab6f86953689ab5de2ae757b7d0aa763b9f28b2d1aa9262",
+      "failedTest": "pins the limits and discloses only the public values"
+    },
+    {
+      "name": "info() gives the transposed matrix",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "2a195e1a8803e93a962a0222aee8f7ba31078d7500d143f69a721935b111a284",
+      "failedTest": "pins the limits and discloses only the public values"
+    },
+    {
+      "name": "info() gives the wrong modulus",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "0d60feb5f789aa9d7351da2bb573580953e30b36e31ab050389bd1fd7ac20d8f",
+      "failedTest": "pins the limits and discloses only the public values"
+    },
+    {
+      "name": "info() states another short limit",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "bf5373d509bcc3f31b84420a4cd723f2ed5953627decb414c0211f181300ad1c",
+      "failedTest": "pins the limits and discloses only the public values"
+    },
+    {
+      "name": "fewer ciphertexts than the page says",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "8351203b44ee57518247c1557e4bd60188fbad0298ec18fd7f4d25e2307a2723",
+      "failedTest": "pins the limits and discloses only the public values"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "70314466f76f15bc0f1be44fad97ab49964b274ab7d820bf56b21b51c444483d",
+      "failedTest": "pins the limits and discloses only the public values"
+    },
+    {
+      "name": "a wider key range than the page says",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "ddc6aade8c88ff868db29ab149edbfce12d1722b8a7a90c0287b257ab1e7ef81",
+      "failedTest": "pins the limits and discloses only the public values"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "690991fe86fee6561fc30bac837a17c44f8426affc49928c9a2bb7917c5a9c65",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "b0505301c8741b79ca9c21f875c2ce443dc4ec85f19f676c3e334fc9b67e122f",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "extra items after key and bits are ignored",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "9ad4027449db3c359c30b0d1a9be5d44d70970b958d955799b0284c87195b49c",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a key with extra numbers is accepted",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "cbb6d8354340d2509bc0602357fd0282a9193dfb7c4b63939534ecbfa6738a3f",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a key with missing numbers is accepted",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "3ed3e5de53bcd6ae0be3429cc23b7bca5c4d032e1115d4fa308f43d9081e850e",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "fractions are accepted in the key",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "0d27b49cee55ff3bb4f977d665dfae24341658bdaa7a7f7ec364f06d5017c8fe",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "numbers beyond q are accepted in the key",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "43405eef8a6a5747534fcaa7f4ed07036a1418517478d93ef2998b607535e405",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "numbers below minus q are accepted in the key",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "d65f31d487988c4d151aa7d818a04f8be31207ab3a9a33208b0e7e314050de66",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "q itself is refused in the key",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "455077f581d1b913336e4a3429363a32536b84b11bfffeef843fc902dbbe43b7",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "extra bits are accepted",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "23081cbb5bb76124e2b6983ed0b39caa4dce89be56416167d1047f5218569e0e",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "missing bits are accepted",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "de04290841e6a79d1bc81efdbcc4a189340b8e301130ac04beef51fcef5d3a5a",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "True and text count as bits",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "533be4a523d3f30916525a38d4c4294691e401a3ec29dd692c8a86a7985fb616",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "any number counts as a bit",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "02af7d19a762d49a08f82df1d87d2d189ca04a65de308d1f7fbbf15929dcb59b",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "minus zero stays in the key",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "b3509b9a30f84cede5f3712333e8bde791c03b2494b45559c5666ac2e86b2cf3",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a long key that does not fit is called fitting",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "0e8b61db22a66b7bed4724128fb36d1d769cd6bb622cbb4bcf1898ebade74407",
+      "failedTest": "reproduces the independent fixture with the lab’s own functions"
+    },
+    {
+      "name": "wrong bits are named before a long key",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "354c56ef2aa3129a686aadaeb20da3587b354c6b9ffb7e03b05ff59b6e103a80",
+      "failedTest": "reproduces the independent fixture with the lab’s own functions"
+    },
+    {
+      "name": "the decoder count is inverted",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "112ff668f572b61fc637242f36320a383e18dec6c1d5a5e80b1d012631041bda",
+      "failedTest": "reproduces the independent fixture with the lab’s own functions"
+    },
+    {
+      "name": "the record hides the encrypted bits",
+      "file": "src/challenge/public-search.ts",
+      "artifactSha256": "5c6a954ad8adb1e7bf4d35a57000534f7a4ecd05bd81b302e80df9a3d26d7ff9",
+      "failedTest": "records every decision with the result"
+    }
+  ],
+  "allKilled": true
+}
