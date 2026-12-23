@@ -13,7 +13,7 @@
     "doi": "10.1007/11761679_17",
     "catalogId": "CL15464",
     "checkedUtc": "2026-12-23",
-    "note": "Breaks the GGH and NTRU signature schemes by learning the parallelepiped of the secret basis from signatures; GPV built SampleD, the sampler that Central extraction runs, so that its output does not depend on the shape of the trapdoor basis."
+    "note": "Cryptanalysis of the GGH and NTRU signature schemes by learning a parallelepiped from their signatures. GPV designed SampleD, the sampler that Central extraction runs, so that its output is oblivious to the geometry of the trapdoor basis; the Parameter boundary table shows that this toy does not establish the width condition that guarantee needs."
   },
   {
     "label": "Learning with Errors survey",
