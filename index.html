@@ -375,9 +375,13 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components and comparisons named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>GPV construction.</strong> Craig Gentry, Chris Peikert, Vinod Vaikuntanathan. Trapdoors for hard lattices and new cryptographic constructions. STOC 2008, pp. 197–206, 2008. <a href="https://doi.org/10.1145/1374376.1374407" target="_blank" rel="noopener noreferrer">doi:10.1145/1374376.1374407</a>. The original paper defining the GPV trapdoor-based identity-encryption construction.</li>
+      <li><strong>Parallelepiped attack on GGH and NTRU signatures.</strong> Phong Q. Nguyen, Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. EUROCRYPT 2006, pp. 271–288, 2006. <a href="https://doi.org/10.1007/11761679_17" target="_blank" rel="noopener noreferrer">doi:10.1007/11761679_17</a>. Breaks the GGH and NTRU signature schemes by learning the parallelepiped of the secret basis from signatures; GPV built SampleD, the sampler that Central extraction runs, so that its output does not depend on the shape of the trapdoor basis.</li>
+      <li><strong>Learning with Errors survey.</strong> Oded Regev. The Learning with Errors Problem (Invited Survey). IEEE Conference on Computational Complexity (CCC 2010), pp. 191–204, 2010. <a href="https://doi.org/10.1109/ccc.2010.26" target="_blank" rel="noopener noreferrer">doi:10.1109/ccc.2010.26</a>. Describes the Learning with Errors problem, its hardness and its cryptographic applications: the assumption behind the ciphertext p = A^T s + x, c = u^T s + x&#39; + b floor(q / 2) of Dual-LWE encryption.</li>
+      <li><strong>Generalized birthday search.</strong> David Wagner. A Generalized Birthday Problem. CRYPTO 2002, pp. 288–304, 2002. <a href="https://doi.org/10.1007/3-540-45708-9_19" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-45708-9_19</a>. Generalizes the birthday problem behind collision searches; the Public toy search card and the worked Challenge solution solve its basic two-list case, matching the values of the two halves of A e modulo q.</li>
+      <li><strong>Concrete hardness of LWE.</strong> Martin R. Albrecht, Rachel Player, Sam Scott. On the concrete hardness of Learning with Errors. Journal of Mathematical Cryptology 9(3), pp. 169–203, 2015. <a href="https://doi.org/10.1515/jmc-2015-0016" target="_blank" rel="noopener noreferrer">doi:10.1515/jmc-2015-0016</a>. Collects the algorithms known for solving LWE, reviews lattice reduction and estimates their cost for concrete instances, including the keyless route that the Challenge mentions, solving p = A^T s + x for the sender&#39;s s, at sizes far beyond this toy profile.</li>
       <li><strong>SHA-2 component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The defining SHA-256 and SHA-512 function specification for the hash component.</li>
       <li><strong>Standard-model lattice (H)IBE extension.</strong> Shweta Agrawal, Dan Boneh, Xavier Boyen. Efficient Lattice (H)IBE in the Standard Model. EUROCRYPT 2010, LNCS 6110, pp. 553–572, 2010. <a href="https://doi.org/10.1007/978-3-642-13190-5_28" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-13190-5_28</a>. The standard-model lattice (H)IBE construction is the extension reading already named by the lab. Its hierarchy and trapdoor-delegation route differ from the implemented GPV random-oracle teaching profile.</li>
       <li><strong>Original identity-based cryptography proposal.</strong> Adi Shamir. Identity-Based Cryptosystems and Signature Schemes. CRYPTO ’84, LNCS 196, pp. 47–53, 1985. <a href="https://doi.org/10.1007/3-540-39568-7_5" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-39568-7_5</a>. Shamir’s original identity-based cryptography proposal gives the trusted key-generation-center context. It predates the GPV lattice construction and does not specify this lab’s key-extraction algorithms.</li>
@@ -385,6 +389,19 @@
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ibe-gate/">IBE Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-attribute-gate/">Attribute Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/">GGH Trapdoor</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lattice-gentle/">Lattice Gentle</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="shell scripture-footer">
       <p>A browser lesson in the Crypto Lab collection. No server and no retained learner data.</p>

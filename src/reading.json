@@ -8,6 +8,38 @@
     "note": "The original paper defining the GPV trapdoor-based identity-encryption construction."
   },
   {
+    "label": "Parallelepiped attack on GGH and NTRU signatures",
+    "citation": "Phong Q. Nguyen, Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. EUROCRYPT 2006, pp. 271–288, 2006.",
+    "doi": "10.1007/11761679_17",
+    "catalogId": "CL15464",
+    "checkedUtc": "2026-12-23",
+    "note": "Breaks the GGH and NTRU signature schemes by learning the parallelepiped of the secret basis from signatures; GPV built SampleD, the sampler that Central extraction runs, so that its output does not depend on the shape of the trapdoor basis."
+  },
+  {
+    "label": "Learning with Errors survey",
+    "citation": "Oded Regev. The Learning with Errors Problem (Invited Survey). IEEE Conference on Computational Complexity (CCC 2010), pp. 191–204, 2010.",
+    "doi": "10.1109/ccc.2010.26",
+    "catalogId": "CL35685",
+    "checkedUtc": "2026-12-23",
+    "note": "Describes the Learning with Errors problem, its hardness and its cryptographic applications: the assumption behind the ciphertext p = A^T s + x, c = u^T s + x' + b floor(q / 2) of Dual-LWE encryption."
+  },
+  {
+    "label": "Generalized birthday search",
+    "citation": "David Wagner. A Generalized Birthday Problem. CRYPTO 2002, pp. 288–304, 2002.",
+    "doi": "10.1007/3-540-45708-9_19",
+    "catalogId": "CL16180",
+    "checkedUtc": "2026-12-23",
+    "note": "Generalizes the birthday problem behind collision searches; the Public toy search card and the worked Challenge solution solve its basic two-list case, matching the values of the two halves of A e modulo q."
+  },
+  {
+    "label": "Concrete hardness of LWE",
+    "citation": "Martin R. Albrecht, Rachel Player, Sam Scott. On the concrete hardness of Learning with Errors. Journal of Mathematical Cryptology 9(3), pp. 169–203, 2015.",
+    "doi": "10.1515/jmc-2015-0016",
+    "catalogId": "EP2015-0046",
+    "checkedUtc": "2026-12-23",
+    "note": "Collects the algorithms known for solving LWE, reviews lattice reduction and estimates their cost for concrete instances, including the keyless route that the Challenge mentions, solving p = A^T s + x for the sender's s, at sizes far beyond this toy profile."
+  },
+  {
     "label": "SHA-2 component",
     "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
     "doi": "10.6028/NIST.FIPS.180-4",

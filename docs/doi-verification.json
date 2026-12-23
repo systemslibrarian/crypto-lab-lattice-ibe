@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-22T03:46:05.182201+00:00",
-  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions, secure-implementation standards, and the research and attack papers in Further reading. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
       "doi": "10.1145/1374376.1374407",
@@ -80,6 +80,67 @@
       "editionNote": "CRYPTO 1984 proceedings published in 1985, verified in publisher citation and copyright. Crossref has no issued year; catalog year 2007 and later online archive dates are not used as the original publication year.",
       "catalogRowAtCheck": 48594,
       "catalogIdentityStatus": "Exact title and DOI match the catalog. Catalog year 2007 is discrepant; reading uses the original 1985 proceedings edition verified from the publisher, not an archive date."
+    },
+    {
+      "doi": "10.1007/11761679_17",
+      "title": "Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures",
+      "authors": [
+        "Phong Q. Nguyen",
+        "Oded Regev"
+      ],
+      "year": 2006,
+      "publisher": "Springer Science+Business Media",
+      "venue": "EUROCRYPT 2006, pp. 271–288",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_17",
+      "catalogId": "CL15464",
+      "catalogIdentityStatus": "Title and DOI match the catalog row (the catalog writes a dash where OpenAlex has a colon); the catalog row gives no year or authors, so year 2006 and first author Phong Q. Nguyen come from OpenAlex, consistent with the catalog venue EUROCRYPT 2006.",
+      "citation": "Phong Q. Nguyen, Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. EUROCRYPT 2006, pp. 271–288, 2006.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/ccc.2010.26",
+      "title": "The Learning with Errors Problem (Invited Survey)",
+      "authors": [
+        "Oded Regev"
+      ],
+      "year": 2010,
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "venue": "IEEE Conference on Computational Complexity (CCC 2010), pp. 191–204",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/ccc.2010.26",
+      "catalogId": "CL35685",
+      "catalogIdentityStatus": "DOI, year and first author match the catalog row; OpenAlex adds the label (Invited Survey) to the catalog title The Learning with Errors Problem.",
+      "citation": "Oded Regev. The Learning with Errors Problem (Invited Survey). IEEE Conference on Computational Complexity (CCC 2010), pp. 191–204, 2010.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/3-540-45708-9_19",
+      "title": "A Generalized Birthday Problem",
+      "authors": [
+        "David Wagner"
+      ],
+      "year": 2002,
+      "publisher": "Springer Science+Business Media",
+      "venue": "CRYPTO 2002, pp. 288–304",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45708-9_19",
+      "catalogId": "CL16180",
+      "citation": "David Wagner. A Generalized Birthday Problem. CRYPTO 2002, pp. 288–304, 2002.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1515/jmc-2015-0016",
+      "title": "On the concrete hardness of Learning with Errors",
+      "authors": [
+        "Martin R. Albrecht",
+        "Rachel Player",
+        "Sam Scott"
+      ],
+      "year": 2015,
+      "publisher": "De Gruyter",
+      "venue": "Journal of Mathematical Cryptology 9(3), pp. 169–203",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1515/jmc-2015-0016",
+      "catalogId": "EP2015-0046",
+      "citation": "Martin R. Albrecht, Rachel Player, Sam Scott. On the concrete hardness of Learning with Errors. Journal of Mathematical Cryptology 9(3), pp. 169–203, 2015.",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "catalogSelection": {

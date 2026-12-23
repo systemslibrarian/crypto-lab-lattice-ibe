@@ -81,15 +81,6 @@ npm run dev
 
 The app is entirely client-side and retains no learner data.
 
-## Related Demos
-
-- [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/) maps an identity to a BLS12-381 point and executes pairing-based BasicIdent.
-- [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/) encrypts to an access policy and issues randomized FAME keys for attribute sets.
-- [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/) develops good-basis and bad-basis lattice intuition.
-- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/) introduces LWE, SIS, and small lattice examples before this extraction lesson.
-
-BasicIdent and FAME are pairing lessons and are not post-quantum. All three authority-mediated interfaces place key-issuance power in a central authority.
-
 ## Build & Verify
 
 ```sh
@@ -125,21 +116,40 @@ This lab does not implement secure `TrapGen`, production dimensions, a concrete 
 
 The project is educational software released under the MIT License, not cryptographic advice or a production library.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **GPV construction.** Craig Gentry, Chris Peikert, Vinod Vaikuntanathan. Trapdoors for hard lattices and new cryptographic constructions. STOC 2008, pp. 197–206, 2008. [doi:10.1145/1374376.1374407](https://doi.org/10.1145/1374376.1374407). The original paper defining the GPV trapdoor-based identity-encryption construction.
+- **Parallelepiped attack on GGH and NTRU signatures.** Phong Q. Nguyen, Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. EUROCRYPT 2006, pp. 271–288, 2006. [doi:10.1007/11761679_17](https://doi.org/10.1007/11761679_17). Breaks the GGH and NTRU signature schemes by learning the parallelepiped of the secret basis from signatures; GPV built SampleD, the sampler that Central extraction runs, so that its output does not depend on the shape of the trapdoor basis.
+- **Learning with Errors survey.** Oded Regev. The Learning with Errors Problem (Invited Survey). IEEE Conference on Computational Complexity (CCC 2010), pp. 191–204, 2010. [doi:10.1109/ccc.2010.26](https://doi.org/10.1109/ccc.2010.26). Describes the Learning with Errors problem, its hardness and its cryptographic applications: the assumption behind the ciphertext p = A^T s + x, c = u^T s + x' + b floor(q / 2) of Dual-LWE encryption.
+- **Generalized birthday search.** David Wagner. A Generalized Birthday Problem. CRYPTO 2002, pp. 288–304, 2002. [doi:10.1007/3-540-45708-9_19](https://doi.org/10.1007/3-540-45708-9_19). Generalizes the birthday problem behind collision searches; the Public toy search card and the worked Challenge solution solve its basic two-list case, matching the values of the two halves of A e modulo q.
+- **Concrete hardness of LWE.** Martin R. Albrecht, Rachel Player, Sam Scott. On the concrete hardness of Learning with Errors. Journal of Mathematical Cryptology 9(3), pp. 169–203, 2015. [doi:10.1515/jmc-2015-0016](https://doi.org/10.1515/jmc-2015-0016). Collects the algorithms known for solving LWE, reviews lattice reduction and estimates their cost for concrete instances, including the keyless route that the Challenge mentions, solving p = A^T s + x for the sender's s, at sizes far beyond this toy profile.
 - **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
 - **Standard-model lattice (H)IBE extension.** Shweta Agrawal, Dan Boneh, Xavier Boyen. Efficient Lattice (H)IBE in the Standard Model. EUROCRYPT 2010, LNCS 6110, pp. 553–572, 2010. [doi:10.1007/978-3-642-13190-5_28](https://doi.org/10.1007/978-3-642-13190-5_28). The standard-model lattice (H)IBE construction is the extension reading already named by the lab. Its hierarchy and trapdoor-delegation route differ from the implemented GPV random-oracle teaching profile.
 - **Original identity-based cryptography proposal.** Adi Shamir. Identity-Based Cryptosystems and Signature Schemes. CRYPTO ’84, LNCS 196, pp. 47–53, 1985. [doi:10.1007/3-540-39568-7_5](https://doi.org/10.1007/3-540-39568-7_5). Shamir’s original identity-based cryptography proposal gives the trusted key-generation-center context. It predates the GPV lattice construction and does not specify this lab’s key-extraction algorithms.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [IBE Gate](https://systemslibrarian.github.io/crypto-lab-ibe-gate/)
+- [Attribute Gate](https://systemslibrarian.github.io/crypto-lab-attribute-gate/)
+- [GGH Trapdoor](https://systemslibrarian.github.io/crypto-lab-ggh-trapdoor/)
+- [Lattice Gentle](https://systemslibrarian.github.io/crypto-lab-lattice-gentle/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+IBE Gate (BasicIdent) and Attribute Gate (FAME) are pairing lessons and are not post-quantum. All three authority-mediated interfaces place key-issuance power in a central authority.
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
