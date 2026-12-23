@@ -263,4 +263,13 @@ function mountChallenge(): void {
   window.addEventListener('hashchange', openChallengeLinks);
 }
 
-void execute(DEFAULT_INPUT).finally(mountChallenge);
+/** A shared link to an exhibit of the strip (#exhibit-1 to #exhibit-6) lands on it once the first run has drawn it. */
+function openExhibitLink(): void {
+  if (!/^#exhibit-[1-6]$/.test(location.hash) || results.hidden) return;
+  document.querySelector(location.hash)?.scrollIntoView({ block: 'start' });
+}
+
+void execute(DEFAULT_INPUT).finally(() => {
+  mountChallenge();
+  openExhibitLink();
+});

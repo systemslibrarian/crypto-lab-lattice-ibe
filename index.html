@@ -134,6 +134,8 @@
     </header>
 
     <div id="app" tabindex="-1">
+      <!-- One content column (.shell): hero, Challenge callout, exhibit strip, <main> (the exhibits), the Challenge
+           panel, then Further reading, Related demos and the verse, outside <main> in the same column. -->
       <div class="shell">
         <div class="cl-hero">
           <div class="cl-hero-main">
@@ -156,14 +158,25 @@
         <aside class="challenge-callout" aria-label="Student challenge">
           <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
         </aside>
-        <div class="boundary" role="note">
-          <strong>Mechanism toy, not secure parameters.</strong>
-          This page executes GPV's algebra at dimension four. It deliberately fails the paper's
-          asymptotic parameter conditions, and a public bounded search recovers a working key.
-        </div>
+        <nav class="exhibit-strip" aria-label="Exhibits">
+          <ol role="list">
+            <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Public address</a></li>
+            <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Central extraction</a></li>
+            <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Dual-LWE encryption</a></li>
+            <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Failure and boundary controls</a></li>
+            <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Parameter boundary</a></li>
+            <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Interface comparison</a></li>
+            <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+          </ol>
+        </nav>
+
+    <main id="main" tabindex="-1">
+      <div class="boundary" role="note">
+        <strong>Mechanism toy, not secure parameters.</strong>
+        This page executes GPV's algebra at dimension four. It deliberately fails the paper's
+        asymptotic parameter conditions, and a public bounded search recovers a working key.
       </div>
 
-    <main id="main" class="shell" tabindex="-1">
       <section class="panel controls" aria-labelledby="run-heading">
         <div>
           <p class="step">Current run</p>
@@ -203,7 +216,7 @@
       </section>
 
       <div id="results" hidden>
-        <section class="panel" aria-labelledby="identity-heading">
+        <section id="exhibit-1" class="panel" aria-labelledby="identity-heading">
           <p class="step">1 · Public address</p>
           <h2 id="identity-heading">Identity → SHA-256 → syndrome</h2>
           <p>
@@ -219,7 +232,7 @@
           </dl>
         </section>
 
-        <section class="panel" aria-labelledby="extract-heading">
+        <section id="exhibit-2" class="panel" aria-labelledby="extract-heading">
           <p class="step">2 · Central extraction</p>
           <h2 id="extract-heading">SampleISIS finds e with A e = u mod q</h2>
           <p>
@@ -261,7 +274,7 @@
           </div>
         </section>
 
-        <section class="panel" aria-labelledby="cipher-heading">
+        <section id="exhibit-3" class="panel" aria-labelledby="cipher-heading">
           <p class="step">3 · Dual-LWE encryption</p>
           <h2 id="cipher-heading">One bit, current-run arithmetic</h2>
           <p>
@@ -279,7 +292,7 @@
           <div class="verdict" data-host="decrypt-verdict" data-outcome="pending"></div>
         </section>
 
-        <section class="panel" aria-labelledby="controls-heading">
+        <section id="exhibit-4" class="panel" aria-labelledby="controls-heading">
           <p class="step">4 · Failure and boundary controls</p>
           <h2 id="controls-heading">What the successful round trip does not prove</h2>
           <div class="control-grid">
@@ -311,7 +324,7 @@
           </div>
         </section>
 
-        <section class="panel" aria-labelledby="parameter-heading">
+        <section id="exhibit-5" class="panel" aria-labelledby="parameter-heading">
           <p class="step">5 · Parameter boundary</p>
           <h2 id="parameter-heading">The theorem hypotheses are not decorative</h2>
           <p>
@@ -339,7 +352,7 @@
           </div>
         </section>
 
-        <section class="panel" aria-labelledby="comparison-heading">
+        <section id="exhibit-6" class="panel" aria-labelledby="comparison-heading">
           <p class="step">6 · Interface comparison</p>
           <h2 id="comparison-heading">Same escrow question, different algebra</h2>
           <div class="table-wrap comparison-table" role="region" aria-label="Identity and policy interface comparison" tabindex="0">
@@ -403,10 +416,11 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer class="shell scripture-footer">
-      <p>A browser lesson in the Crypto Lab collection. No server and no retained learner data.</p>
+<footer class="scripture-footer">
+      <p class="footer-links">A browser lesson in the Crypto Lab collection. No server and no retained learner data.</p>
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
