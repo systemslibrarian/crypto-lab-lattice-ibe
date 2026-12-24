@@ -94,7 +94,7 @@ npm run test:python
 npm run test:challenge-mutations
 ```
 
-The verified baseline contains 50 unit tests (13 of them for the Challenge), 27 learner-claim browser checks (15 of them in `e2e/challenge.spec.ts`, which the `claims` project runs), five accessibility/reflow/keyboard checks, 12 Python kit tests, 14 named source mutations, and 45 deliberate mistakes in the Challenge's judging code (`scripts/challenge-mutations.mjs`), each caught by its named test. The coverage gate requires at least 95% statements, 90% branches, 95% functions, and 95% lines. Browser claim tests recompute the rendered hash, matrix relation, ciphertext equations, and control outcomes independently. The mutation gate first requires an unmodified baseline, then proves that each named corruption is caught and restores the source bytes exactly.
+The verified baseline contains 50 unit tests (13 of them for the Challenge), 27 learner-claim browser checks (15 of them in `e2e/challenge.spec.ts`, which the `claims` project runs), five accessibility/reflow/keyboard checks, 19 Python kit tests, 14 named source mutations, and 45 deliberate mistakes in the Challenge's judging code (`scripts/challenge-mutations.mjs`), each caught by its named test. The coverage gate requires at least 95% statements, 90% branches, 95% functions, and 95% lines. Browser claim tests recompute the rendered hash, matrix relation, ciphertext equations, and control outcomes independently. The mutation gate first requires an unmodified baseline, then proves that each named corruption is caught and restores the source bytes exactly.
 
 ## Performance
 
